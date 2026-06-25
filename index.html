@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS:GO 顶尖战队与赛事介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            color: #333;
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* 头部Vitality区块 */
+        .section-vitality-header {
+            padding: 40px 0;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 40px;
+            align-items: center;
+        }
+        .section-vitality-header h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+            color: #222;
+        }
+        .section-vitality-header p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            max-width: 420px;
+        }
+        .btn-orange {
+            background-color: #d85a28;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .black-shape-box {
+            background-color: #000;
+            border-top-right-radius: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .black-shape-box img {
+            width: 220px;
+        }
+        /* 关于CSGO板块 */
+        .section-about-csgo {
+            padding: 50px 0;
+            text-align: center;
+        }
+        .section-about-csgo h2 {
+            font-size: 28px;
+            color: #c45826;
+            margin-bottom: 16px;
+        }
+        .section-about-csgo .desc {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: #777;
+            font-size: 15px;
+        }
+        .cs-version-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .version-card {
+            background: #f8f8f8;
+            padding: 30px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #eee;
+        }
+        .version-card h3 {
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        .version-card p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 16px;
+        }
+        .version-card a {
+            color: #d85a28;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        /* Vitality战队大图板块 */
+        .section-vitality-team {
+            padding: 40px 0 60px;
+            text-align: center;
+        }
+        .section-vitality-team h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .section-vitality-team .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+        .team-banner-wrap {
+            position: relative;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .team-banner-wrap img {
+            width: 100%;
+            border-radius: 6px;
+        }
+        .slider-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+        .slider-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+        }
+        .slider-btn.active {
+            background: #d85a28;
+            border-color: #d85a28;
+            color: white;
+        }
+        /* NaVi战队区块 */
+        .section-navi {
+            padding: 40px 0;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 40px;
+            align-items: center;
+        }
+        .section-navi h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+        .section-navi p {
+            color: #666;
+            font-size: 14px;
+        }
+        /* Falcons战队区块 */
+        .section-falcons {
+            padding: 40px 0;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .falcon-logo {
+            width: 280px;
+        }
+        .section-falcons h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+        .section-falcons p {
+            color: #666;
+            font-size: 14px;
+        }
+        /* CS赛事板块 */
+        .section-cs-matches {
+            padding: 50px 0;
+        }
+        .section-cs-matches h2 {
+            font-size: 28px;
+            color: #c45826;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .match-desc-top {
+            text-align: center;
+            color: #777;
+            margin-bottom: 40px;
+        }
+        .match-content-wrap {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 40px;
+            align-items: center;
+        }
+        .match-text p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 12px;
+        }
+        .data-card {
+            background: #f5f5f5;
+            padding: 20px 10px;
+            text-align: center;
+            border-radius: 6px;
+        }
+        .data-card .num {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .data-card .label {
+            font-size: 12px;
+            color: #666;
+        }
+        /* 赛事奖金板块 */
+        .section-prize {
+            padding: 40px 0 60px;
+            text-align: center;
+        }
+        .section-prize h2 {
+            font-size: 28px;
+            color: #c45826;
+            margin-bottom: 12px;
+        }
+        .prize-subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+        .quote-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f8f8f8;
+            padding: 30px;
+            border-radius: 10px;
+            position: relative;
+        }
+        .quote-icon {
+            font-size: 40px;
+            color: #d85a28;
+            margin-bottom: 10px;
+        }
+        /* Spirit战队区块 */
+        .section-spirit {
+            padding: 40px 0;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .spirit-shape-box {
+            background-color: #000;
+            border-bottom-left-radius: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .spirit-shape-box img {
+            width: 240px;
+        }
+        .section-spirit h2 {
+            font-size: 30px;
+            color: #c45826;
+            margin-bottom: 12px;
+        }
+        .section-spirit p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        /* 底部页脚 */
+        footer {
+            margin-top: 60px;
+            padding: 50px 0 30px;
+            background: #f7f7f7;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 30px;
+        }
+        .footer-col h4 {
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+        .copyright {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+        }
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .social-icons span {
+            width: 24px;
+            height: 24px;
+            background: #d85a28;
+            display: inline-block;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 1. Team Vitality 头部区块 -->
+        <section class="section-vitality-header">
+            <div class="text-area">
+                <h1>CS: GO<br>· Team Vitality</h1>
+                <p>Team Vitality，是一家法国电子竞技俱乐部，成立于2013年，创始人为法国人Fabien " Neo " Devide和Nicolas Maurer。旗下拥有英雄联盟分部、无畏契约分部、反恐精英：全球攻势分部、火箭联盟、决胜利峰分部、堡垒之夜分部、FIFA分部等电竞分部。</p>
+                <button class="btn-orange">点击查看</button>
+            </div>
+            <div class="black-shape-box">
+                <img src="img/vitality.jpg" alt="Vitality Logo">
+            </div>
+        </section>
+
+        <!-- 2. 关于CSGO -->
+        <section class="section-about-csgo">
+            <h2>关于CSGO</h2>
+            <p class="desc">CS:GO是一款由Valve开发、完美世界代理的第一人称射击团队竞技游戏，是“反恐精英”系列的第四款正统续作。</p>
+            <div class="cs-version-grid">
+                <div class="version-card">
+                    <h3>CS1.6</h3
+                    <p>CS1.6是《反恐精英》系列的1.6版本，于2003年9月9日或15日正式发行。该系列源自1999年的《半条命》游戏模组，由Jess Cliffe和Minh "Gooseman" Le共同创作。</p>
+                    <a href="#">Find out more →</a>
+                </div>
+                <div class="version-card">
+                    <h3>CS: GO</h3>
+                    <p>CS:GO以1999年的《Counter-Strike》为原型制作，延续了经典的团队竞技玩法，将玩家分为CT两个阵营，与恐怖分子进行多回合战斗，通过完成地图目标或消灭地方玩家赢得回合胜利</p>
+                    <a href="#">Find out more →</a>
+                </div>
+                <div class="version-card">
+                    <h3>CS: GO 2</h3>
+                    <p>《反恐精英2》是Valve公司开发的第一人称射击游戏，采用Source 2引擎，是《CS:GO》的续作和免费升级版。</p>
+                    <a href="#">Find out more →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Vitality战队大图 -->
+        <section class="section-vitality-team">
+            <h2>排名第一的战队vitality</h2>
+            <p class="subtitle">小蜜蜂战队2025年阵容包括指挥apEX、狙击手ZywOo、自由人ropz、突破手mezii和补枪手flameZ。</p>
+            <div class="team-banner-wrap">
+                <img src="img/vitality5.jpg" alt="Vitality战队合照">
+                <div class="slider-buttons">
+                    <button class="slider-btn">&larr;</button>
+                    <button class="slider-btn active">&rarr;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Team NaVi -->
+        <section class="section-navi">
+            <div class="text-area">
+                <h2>Team Natus Vincere</h2>
+                <p>NaVi电子竞技俱乐部（Natus Vincere，简称NaVi），是一家乌克兰电子竞技俱乐部，于2009年12月17日在乌克兰成立。Natus Vincere为拉丁文，意为“天生赢家”。旗下拥有CS2，Dota2，WOT，FIFA，绝地求生、英雄联盟等分部。</p>
+            </div>
+            <div class="black-shape-box">
+                <img src="img/navi.jpg" alt="NaVi Logo">
+            </div>
+        </section>
+
+        <!-- 5. Team Falcons -->
+        <section class="section-falcons">
+            <div>
+                <img class="falcon-logo" src="img/falcons.jpg" alt="Falcons Logo">
+            </div>
+            <div class="text-area">
+                <h2>Team Falcons</h2>
+                <p>Team Falcons是沙特阿拉伯规模最大的电子竞技俱乐部之一，前身为东欧俱乐部猎鹰电竞，2022年由沙特主权财富基金PIF旗下Savvy游戏集团收购后更名成立。该俱乐部拥有30个电竞分部和超过170名选手，覆盖《Dota2》、《CSGO》、《决胜巅峰》、《使命召唤：战区》、《无畏契约》等项目。Team Falcons俱乐部拥有一个占地面积2500平方米的基地，可以容纳俱乐部的员工、选手和内容创作者。基地不仅能够提供办公条件，还设有餐饮和游戏区。[86]</p>
+            </div>
+        </section>
+
+        <!-- 6. 关于CS赛事 -->
+        <section class="section-cs-matches">
+            <h2>关于CS赛事</h2>
+            <p class="match-desc-top">CS（Counter-Strike）赛事以Major为最高级别，涵盖全球顶级战队，奖金丰厚，影响力巨大。</p>
+            <div class="match-content-wrap">
+                <div class="match-text">
+                    <p>赛事特点与影响<br>官方赛制完整：CS赛事拥有完整的联赛体系和世界总决赛，S级赛事和俱乐部杯等级世界比赛并行举办<br>全球参与：Major赛事允许亚洲、澳洲及欧美顶级战队参赛，推动全球电竞交流与发展<br>奖金与观赛人数：CS:GO Major每年两届，总奖金可达200万美元，观赛人数屡创新高，被视为CS界最重要的盛会。<br>产业推动：赛事不仅带动电竞市场发展，还促进饰品交易、周边产业和在线玩家活跃度提升。</p>
+                    <button class="btn-orange">查看更多</button>
+                </div>
+                <div class="data-grid">
+                    <div class="data-card">
+                        <div class="num">1000k</div>
+                        <div class="label">Design Created</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="num">250+</div>
+                        <div class="label">International Country</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="num">500k</div>
+                        <div class="label">Happy Users</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="num">2817</div>
+                        <div class="label">All Over Language</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. 赛事奖金以及分布 -->
+        <section class="section-prize">
+            <h2>赛事奖金以及分布</h2>
+            <p class="prize-subtitle">大多为100W美金总奖金起步，一般冠军为60W亚军为20W季军10W以此类推</p>
+            <div class="quote-card">
+                <div class="quote-icon">❞</div>
+                <p>CS赛事体系完整，涵盖从顶级Major到次顶级赛事，奖金丰厚，全球关注度高。Major赛事是CS界的核心，吸引世界顶尖战队参赛，同时推动电竞产业发展和玩家活跃度提升。中国及亚洲赛事的举办进一步扩大了CS的全球影响力。</p>
+                <div class="slider-buttons">
+                    <button class="slider-btn">&larr;</button>
+                    <button class="slider-btn active">&rarr;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Team Spirit -->
+        <section class="section-spirit">
+            <div class="spirit-shape-box">
+                <img src="img/spirit.jpg" alt="Team Spirit Logo">
+            </div>
+            <div class="text-area">
+                <h2>Team Spirit</h2>
+                <p>Team Spirit是一家总部位于俄罗斯的电子竞技俱乐部，成立于2015年，旗下有《刀塔2》、《反恐精英：全球攻势》、《决胜巅峰》等电竞分部。</p>
+                <button class="btn-orange">查看更多</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- 底部页脚 -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>TinyFaces.NFT</h4>
+                <ul>
+                    <li>Nor again is there anyone who loves or pursues or desires to obtain pain of itself.</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li>Home</li>
+                    <li>Features</li>
+                    <li>FAQs</li>
+                    <li>Reviews</li>
+                    <li>Stories</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Privacy</h4>
+                <ul>
+                    <li>Privacy</li>
+                    <li>Policy</li>
+                    <li>Payment</li>
+                    <li>Terms</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li>+91 98189 75275</li>
+                    <li>sehiqbpte1859@gmail.com</li>
+                </ul>
+                <div class="social-icons">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            © Copyright 2022 TinyFaces.NFT All rights reserved. | Contact Us | Terms
+        </div>
+    </footer>
+</body>
+</html>
